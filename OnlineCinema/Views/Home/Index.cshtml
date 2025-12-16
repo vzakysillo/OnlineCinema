@@ -1,0 +1,22 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@{
+    ViewData["Title"] = "Home Page";
+    var user = UserManager.GetUserAsync(User).Result;
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p><a href="/Movie/Index">Дивитись фільми</a></p>
+
+    @if (isAdmin)
+    {
+        <div class="mt-4">
+            <a href="/Movie/Create" class="btn btn-primary me-2">➕ Додати фільм</a>
+            <a href="/Genre/Create" class="btn btn-secondary me-2">➕ Додати жанр</a>
+            <a href="/Genre/Index" class="btn btn-outline-dark">📋 Всі жанри</a>
+        </div>
+    }
+</div>

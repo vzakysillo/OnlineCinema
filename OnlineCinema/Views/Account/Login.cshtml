@@ -1,0 +1,42 @@
+﻿@model OnlineCinema.Models.LoginViewModel
+
+<div class="account-page-wrapper">
+    <div class="account-form-container">
+        <h2>Log in</h2>
+
+        @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+        {
+            <table>
+                <tr>
+                    <td>@Html.LabelFor(m => m.Email)</td>
+                    <td>@Html.TextBoxFor(m => m.Email)</td>
+                </tr>
+                <tr>
+                    <td>@Html.LabelFor(m => m.Password)</td>
+                    <td>@Html.PasswordFor(m => m.Password)</td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        @Html.CheckBoxFor(m => m.RememberMe)
+                        @Html.LabelFor(m => m.RememberMe)
+                    </td>
+                </tr>
+            </table>
+
+            <button type="submit">Enter</button>
+        }
+
+        <div class="form-footer">
+            @Html.ActionLink("Register", "Register", "Account")
+        </div>
+
+        <div class="form-footer">
+            @Html.ActionLink("Forgot password?", "ResetPassword", "Account")
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <p class="message-error">@ViewBag.Error</p>
+        }
+    </div>
+</div>

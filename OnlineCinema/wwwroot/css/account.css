@@ -1,0 +1,59 @@
+﻿/* account.css */
+body, html {
+    height: 100%;
+    margin: 0;
+}
+
+.account-page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.account-form-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+}
+
+.account-form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.account-form-container table {
+    width: 100%;
+    border-spacing: 10px;
+}
+
+.account-form-container input[type="text"],
+.account-form-container input[type="password"],
+.account-form-container input[type="email"],
+.account-form-container input[type="number"] {
+    width: 100%;
+    padding: 6px;
+    font-size: 14px;
+}
+
+.account-form-container button {
+    display: block;
+    margin: 20px auto 0;
+}
+
+.account-form-container .message-error {
+    color: red;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.account-form-container .message-success {
+    color: green;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.account-form-container .form-footer {
+    text-align: center;
+    margin-top: 10px;
+}
